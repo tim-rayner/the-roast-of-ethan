@@ -9,19 +9,16 @@ const app = document.querySelector<HTMLDivElement>("#app")!;
 
 app.innerHTML = /* html */ `
   <div class="backdrop" aria-hidden="true">
-    <div class="glow glow-a"></div>
-    <div class="glow glow-b"></div>
-    <div class="glow glow-c"></div>
     <div class="snow"></div>
   </div>
 
   <main class="screen">
     <header class="nav">
       <div>
-        <p class="eyebrow">Merry Christmas</p>
-        <h1 class="large-title">The Roast of Ethan</h1>
+        <p class="eyebrow">A Christmas roast for</p>
+        <h1 class="large-title">Ethan</h1>
       </div>
-      <span class="counter glass" aria-live="polite">0 of ${roasts.length}</span>
+      <span class="counter" aria-live="polite">0 of ${roasts.length}</span>
     </header>
 
     <section class="chat" aria-label="What the camel says">
@@ -34,14 +31,14 @@ app.innerHTML = /* html */ `
       <button class="camel-button" type="button" aria-label="Roast Ethan">${camelSvg}</button>
     </div>
 
-    <footer class="toolbar glass">
+    <footer class="toolbar">
       <button class="roast-button" type="button">Roast him</button>
       <p class="hint">or tap the camel, or shake your phone</p>
     </footer>
   </main>
 
   <div class="start" role="dialog" aria-modal="true" aria-labelledby="start-title">
-    <div class="sheet glass">
+    <div class="sheet">
       <div class="app-icon" aria-hidden="true">${camelSvg}</div>
       <p class="start-tag">Merry Christmas, Ethan</p>
       <h2 id="start-title">Your camel friends have a few things to say about you</h2>
