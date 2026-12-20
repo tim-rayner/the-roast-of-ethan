@@ -16,8 +16,9 @@ import { getVercelOidcToken } from "@vercel/oidc";
 import { roasts } from "../src/roasts.js";
 
 const MODEL = "elevenlabs/eleven-v3";
-// "George": a warm, slightly gravelly British storyteller.
-const VOICE = "JBFqnCBsd6RMkjVDRZzb";
+// "Dave": a cheeky young British (Essex) voice made for game characters. The
+// square-bracket tags in each roast's `say` text make the delivery goofier.
+const VOICE = "CYw3kZ02Hs0563khs1Fj";
 
 const AUDIO_HEADERS = {
   "Content-Type": "audio/mpeg",
@@ -31,7 +32,8 @@ export async function GET(request: Request): Promise<Response> {
   const roast = roasts.find((r) => r.id === id);
   if (!roast) return new Response("Unknown roast", { status: 404 });
 
-  const hash = createHash("sha256").update(`${MODEL}|${VOICE}|${roast.text}`).digest("hex").slice(0, 10);
+  const script = roast.say ?? roast.text;
+  const hash = createHash("sha256").update(`${MODEL}|${VOICE}|${script}`).digest("hex").slice(0, 10);
   const pathname = `voices/${roast.id}-${hash}.mp3`;
 
   try {
@@ -44,7 +46,7 @@ export async function GET(request: Request): Promise<Response> {
 
   let audio: Buffer;
   try {
-    audio = await record(roast.text);
+    audio = await record(script);
   } catch (error) {
     // The app falls back to browser speech when this fails, so log and move on.
     console.error(error);

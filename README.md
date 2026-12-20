@@ -13,7 +13,7 @@ Open the address Vite prints. To try the shake on a phone, run `npm run dev -- -
 
 ## Recorded voices
 
-The roasts are spoken by an ElevenLabs voice ("George", British) rather than the browser's robot voice. `api/voice.ts` is a Vercel Function: the first time a roast is played it records it through Vercel AI Gateway and saves the MP3 in Vercel Blob, and after that it serves the saved file. Changing a roast's text re-records it, because the file name includes a hash of the text.
+The roasts are spoken by a goofy ElevenLabs voice ("Dave", cheeky British) rather than the browser's robot voice. Each roast's `say` text carries ElevenLabs v3 audio tags such as `[giggles]` for the delivery, and the app plays it back 12% faster for a cartoon pitch. `api/voice.ts` is a Vercel Function: the first time a roast is played it records it through Vercel AI Gateway and saves the MP3 in Vercel Blob, and after that it serves the saved file. Changing a roast's text re-records it, because the file name includes a hash of the text.
 
 There are no API keys to manage: AI Gateway accepts the deployment's OIDC token, and Blob uses the `BLOB_READ_WRITE_TOKEN` Vercel adds to the project. Locally, `npm run dev` has no `/api`, so the app falls back to browser speech; use `vercel dev` to run the function too.
 

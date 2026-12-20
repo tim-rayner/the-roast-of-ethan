@@ -15,6 +15,9 @@ export interface VoiceCallbacks {
   onEnd: () => void;
 }
 
+/** Above 1 plays faster and higher, for a cartoon voice. */
+const PLAYBACK_RATE = 1.12;
+
 const voiceUrl = (id: string) => `/api/voice?id=${encodeURIComponent(id)}`;
 
 export class VoicePlayer {
@@ -59,6 +62,7 @@ export class VoicePlayer {
 
     const source = context.createBufferSource();
     source.buffer = buffer;
+    source.playbackRate.value = PLAYBACK_RATE;
     source.connect(analyser);
     this.current = source;
 
