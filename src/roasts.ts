@@ -32,8 +32,13 @@ export const roasts: readonly string[] = [
   "Tom's put a sign on the bathroom door. It says: Ethan was here. Do not enter for forty-eight hours.",
   "Ethan barely needs a wee, but at Tom's house he more than makes up for it in other departments.",
 
+  // The Mikel Arteta lookalike
+  "Ethan looks exactly like Mikel Arteta. The only difference is that Arteta's team actually wins.",
+  "A United fan who's the spitting image of the Arsenal manager. Ethan, mate, the universe is trolling you.",
+  "Arsenal fans keep stopping Ethan for selfies. He's never been more miserable, or more photographed.",
+
   // The grand finale
-  "A burnt-out Saab, a scraped car, a dead key and United at the bottom. Ethan, what a year. Merry Christmas, mate.",
+  "A burnt-out Saab, a scraped car, a dead key, United at the bottom and Mikel Arteta's face. Ethan, what a year. Merry Christmas, mate.",
 ];
 
 /** Hands out roasts in a shuffled order, with no repeats until every one has been used. */
