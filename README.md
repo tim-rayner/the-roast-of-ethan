@@ -24,4 +24,4 @@ There are no API keys to manage: AI Gateway accepts the deployment's OIDC token,
 - `src/speech.ts` is the fallback: if a line has no recording, the browser reads it out with the Web Speech API.
 - `src/shake.ts` listens to `devicemotion` and asks for permission on iOS 13+.
 - `src/camel.ts` is the camel, drawn as inline SVG so CSS can move the jaw while it talks.
-- The start screen exists because iOS only allows sound and motion after a tap.
+- There is no start screen: the first tap on the camel or the button switches on sound and shake detection, because iOS only allows those after a tap.

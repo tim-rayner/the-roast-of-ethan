@@ -23,7 +23,8 @@ app.innerHTML = /* html */ `
 
     <section class="chat" aria-label="What the camel says">
       <div class="bubble" role="status" aria-live="polite">
-        <p class="bubble-text">Alright Ethan. Tap me, or give your phone a good shake. If you dare.</p>
+        <p class="bubble-text">Alright Ethan. Your camel friends have a few things to say about you.</p>
+        <p class="bubble-note">🔊 Take your phone off silent and turn the volume right up, then tap me. If you dare.</p>
       </div>
     </section>
 
@@ -32,28 +33,16 @@ app.innerHTML = /* html */ `
     </div>
 
     <footer class="toolbar">
-      <button class="roast-button" type="button">Roast him</button>
-      <p class="hint">or tap the camel, or shake your phone</p>
+      <button class="roast-button" type="button">Let's go</button>
+      <p class="hint">Sound on and volume up first</p>
     </footer>
   </main>
-
-  <div class="start" role="dialog" aria-modal="true" aria-labelledby="start-title">
-    <div class="sheet">
-      <div class="app-icon" aria-hidden="true">${camelSvg}</div>
-      <p class="start-tag">Merry Christmas, Ethan</p>
-      <h2 id="start-title">Your camel friends have a few things to say about you</h2>
-      <button class="start-button" type="button">Let's go</button>
-      <p class="start-note">Turn your sound up first 🔊</p>
-    </div>
-  </div>
 `;
 
 const bubble = app.querySelector<HTMLDivElement>(".bubble")!;
 const bubbleText = app.querySelector<HTMLParagraphElement>(".bubble-text")!;
 const camelButton = app.querySelector<HTMLButtonElement>(".camel-button")!;
 const hint = app.querySelector<HTMLParagraphElement>(".hint")!;
-const start = app.querySelector<HTMLDivElement>(".start")!;
-const startButton = app.querySelector<HTMLButtonElement>(".start-button")!;
 const roastButton = app.querySelector<HTMLButtonElement>(".roast-button")!;
 const counter = app.querySelector<HTMLSpanElement>(".counter")!;
 
@@ -104,24 +93,37 @@ async function roast(): Promise<void> {
   }
 }
 
-camelButton.addEventListener("click", () => void roast());
-roastButton.addEventListener("click", () => void roast());
+let started = false;
 
-startButton.addEventListener("click", async () => {
-  // Both of these must happen inside the tap for iOS to allow them.
+/**
+ * The first tap does the setup that iOS only allows inside a tap (audio and
+ * motion permission), swaps the intro for the first roast, then every tap
+ * after that is just another roast.
+ */
+async function onTap(): Promise<void> {
+  if (started) {
+    void roast();
+    return;
+  }
+  started = true;
+
+  // These must happen inside the tap for iOS to allow them.
   voice.unlock();
-  voice.preload(upNext.id);
   unlockSpeech();
   const shakePromise = enableShake(() => void roast());
 
-  start.classList.add("hidden");
+  bubble.querySelector(".bubble-note")?.remove();
+  roastButton.textContent = "Roast him";
+  hint.textContent = "or tap the camel, or shake your phone";
+  void roast();
 
   const shake = await shakePromise;
   if (shake !== "enabled") hint.textContent = "or tap the camel";
   if (!speechSupported) hint.textContent += " (this browser can't talk, so read along)";
+}
 
-  void roast();
-});
+camelButton.addEventListener("click", () => void onTap());
+roastButton.addEventListener("click", () => void onTap());
 
 // A bit of falling snow.
 const snow = app.querySelector<HTMLDivElement>(".snow")!;
