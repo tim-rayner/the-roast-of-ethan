@@ -15,6 +15,13 @@ export interface VoiceCallbacks {
   onEnd: () => void;
 }
 
+/**
+ * A roast that hasn't been recorded yet takes a few seconds to record. Rather than
+ * leave Ethan in silence, fall back to browser speech after this long; the
+ * recording carries on in the background and is used next time.
+ */
+const MAX_WAIT_MS = 2500;
+
 /** Above 1 plays faster and higher, for a cartoon voice. */
 const PLAYBACK_RATE = 1.12;
 
@@ -53,7 +60,10 @@ export class VoicePlayer {
   async play(id: string, callbacks: VoiceCallbacks): Promise<boolean> {
     this.stop();
     const request = ++this.requests;
-    const buffer = await this.load(id);
+    const buffer = await Promise.race([
+      this.load(id),
+      new Promise<undefined>((resolve) => window.setTimeout(resolve, MAX_WAIT_MS)),
+    ]);
     // A newer roast was asked for while this one loaded: stay quiet.
     if (request !== this.requests) return true;
     const context = this.context;
