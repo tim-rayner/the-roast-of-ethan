@@ -35,12 +35,12 @@ export const roasts: readonly Roast[] = [
   // Riverside car park, Norwich
   { id: "norwich-wall", text: "Riverside car park in Norwich. Wide spaces, clear markings, and somehow Ethan still found the wall.",
     say: "[in a silly cartoon voice] Riverside car park in Norwich! Wide spaces, clear markings... [gasps] and somehow Ethan STILL found the wall!" },
-  { id: "norwich-autograph", text: "Ethan doesn't park in Norwich. He leaves his autograph down the side of the car.",
-    say: "[mischievously] Ethan doesn't park in Norwich. [chuckles] He leaves his autograph down the side of the car!" },
+  { id: "norwich-autograph", text: "Ethan doesn't just park in Norwich. He leaves his autograph down the side of the car.",
+    say: "[mischievously] Ethan doesn't just park in Norwich. [chuckles] He leaves his autograph down the side of the car!" },
 
   // The legendary bladder
-  { id: "wee-camel", text: "I'm a camel. I can go days without a drink. Ethan can go days without a wee. Honestly, I feel threatened.",
-    say: "[proudly] I'm a camel. I can go days without a drink. [suspiciously] Ethan can go days without a wee. [gasps] Honestly, I feel threatened!" },
+  { id: "wee-camel", text: "I'm a camel. I can go days without a drink. Ethan can go hours without a wee. Honestly, I feel threatened.",
+    say: "[proudly] I'm a camel. I can go days without a drink. [suspiciously] Ethan can go hours without a wee. [gasps] Honestly, I feel threatened!" },
   { id: "wee-wonder", text: "Ethan's bladder is the eighth wonder of the world. Scientists want to study it. So do I.",
     say: "[in awe] Ethan's bladder is the eighth wonder of the world. Scientists want to study it. [giggles] So do I!" },
   { id: "wee-road-trip", text: "A road trip with Ethan needs no toilet stops. He's basically a camel in a coat.",
@@ -65,10 +65,10 @@ export const roasts: readonly Roast[] = [
   // The Mikel Arteta lookalike
   { id: "arteta-wins", text: "Ethan looks exactly like Mikel Arteta. The only difference is that Arteta's team actually wins.",
     say: "[squinting suspiciously] Ethan looks exactly like Mikel Arteta. [laughs] The only difference is that Arteta's team actually wins!" },
-  { id: "arteta-trolling", text: "A United fan who's the spitting image of the Arsenal manager. Ethan, mate, the universe is trolling you.",
-    say: "[gasps] A United fan who's the spitting image of the Arsenal manager! [cackles] Ethan, mate, the universe is trolling you!" },
-  { id: "arteta-selfies", text: "Arsenal fans keep stopping Ethan for selfies. He's never been more miserable, or more photographed.",
-    say: "[excitedly] Arsenal fans keep stopping Ethan for selfies! [giggles] He's never been more miserable, or more photographed!" },
+  { id: "arteta-trolling", text: "A United fan who's the spitting image of Mikel Arteta, the Arsenal manager. Ethan, mate, the universe is trolling you.",
+    say: "[gasps] A United fan who's the spitting image of Mikel Arteta, the Arsenal manager! [cackles] Ethan, mate, the universe is trolling you!" },
+  { id: "arteta-selfies", text: "Arsenal fans keep stopping Ethan for selfies. Get it? Because he looks exactly like Mikel Arteta!",
+    say: "[excitedly] Arsenal fans keep stopping Ethan for selfies! [pause] Get it? [cackles] Because he looks exactly like Mikel Arteta!" },
 
   // The grand finale
   { id: "finale", text: "A burnt-out Saab, a scraped car, a dead key, United at the bottom and Mikel Arteta's face. Ethan, what a year. Merry Christmas, mate.",
