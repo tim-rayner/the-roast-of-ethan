@@ -8,20 +8,45 @@ import { enableShake } from "./shake.ts";
 const app = document.querySelector<HTMLDivElement>("#app")!;
 
 app.innerHTML = /* html */ `
-  <div class="snow" aria-hidden="true"></div>
-  <main class="stage">
-    <h1>The Roast of Ethan</h1>
-    <div class="bubble" role="status" aria-live="polite">
-      <p class="bubble-text">Alright Ethan. Tap me, or give your phone a good shake. If you dare.</p>
+  <div class="backdrop" aria-hidden="true">
+    <div class="glow glow-a"></div>
+    <div class="glow glow-b"></div>
+    <div class="glow glow-c"></div>
+    <div class="snow"></div>
+  </div>
+
+  <main class="screen">
+    <header class="nav">
+      <div>
+        <p class="eyebrow">Merry Christmas</p>
+        <h1 class="large-title">The Roast of Ethan</h1>
+      </div>
+      <span class="counter glass" aria-live="polite">0 of ${roasts.length}</span>
+    </header>
+
+    <section class="chat" aria-label="What the camel says">
+      <div class="bubble" role="status" aria-live="polite">
+        <p class="bubble-text">Alright Ethan. Tap me, or give your phone a good shake. If you dare.</p>
+      </div>
+    </section>
+
+    <div class="camel-stage">
+      <button class="camel-button" type="button" aria-label="Roast Ethan">${camelSvg}</button>
     </div>
-    <button class="camel-button" type="button" aria-label="Roast Ethan">${camelSvg}</button>
-    <p class="hint">Tap the camel or shake your phone</p>
+
+    <footer class="toolbar glass">
+      <button class="roast-button" type="button">Roast him</button>
+      <p class="hint">or tap the camel, or shake your phone</p>
+    </footer>
   </main>
+
   <div class="start" role="dialog" aria-modal="true" aria-labelledby="start-title">
-    <div class="start-card">
+    <div class="sheet glass">
+      <div class="app-icon" aria-hidden="true">${camelSvg}</div>
       <p class="start-tag">Merry Christmas, Ethan</p>
       <h2 id="start-title">Your camel friends have a few things to say about you</h2>
-      <button class="start-button" type="button">Turn the sound up and tap here</button>
+      <button class="start-button" type="button">Let's go</button>
+      <p class="start-note">Turn your sound up first 🔊</p>
     </div>
   </div>
 `;
@@ -32,6 +57,10 @@ const camelButton = app.querySelector<HTMLButtonElement>(".camel-button")!;
 const hint = app.querySelector<HTMLParagraphElement>(".hint")!;
 const start = app.querySelector<HTMLDivElement>(".start")!;
 const startButton = app.querySelector<HTMLButtonElement>(".start-button")!;
+const roastButton = app.querySelector<HTMLButtonElement>(".roast-button")!;
+const counter = app.querySelector<HTMLSpanElement>(".counter")!;
+
+let heard = 0;
 
 const bag = new RoastBag(roasts);
 const voice = new VoicePlayer();
@@ -43,6 +72,10 @@ async function roast(): Promise<void> {
   const line = upNext;
   upNext = bag.next();
   voice.preload(upNext.id);
+
+  heard++;
+  counter.textContent = `${((heard - 1) % roasts.length) + 1} of ${roasts.length}`;
+  navigator.vibrate?.(30); // a little haptic tap where the phone supports it
 
   bubbleText.textContent = line.text;
   bubble.classList.remove("pop");
@@ -75,6 +108,7 @@ async function roast(): Promise<void> {
 }
 
 camelButton.addEventListener("click", () => void roast());
+roastButton.addEventListener("click", () => void roast());
 
 startButton.addEventListener("click", async () => {
   // Both of these must happen inside the tap for iOS to allow them.
@@ -86,7 +120,7 @@ startButton.addEventListener("click", async () => {
   start.classList.add("hidden");
 
   const shake = await shakePromise;
-  if (shake !== "enabled") hint.textContent = "Tap the camel for a roast";
+  if (shake !== "enabled") hint.textContent = "or tap the camel";
   if (!speechSupported) hint.textContent += " (this browser can't talk, so read along)";
 
   void roast();
@@ -94,13 +128,13 @@ startButton.addEventListener("click", async () => {
 
 // A bit of falling snow.
 const snow = app.querySelector<HTMLDivElement>(".snow")!;
-for (let i = 0; i < 40; i++) {
+for (let i = 0; i < 28; i++) {
   const flake = document.createElement("span");
   flake.textContent = "❄";
   flake.style.left = `${Math.random() * 100}%`;
   flake.style.animationDuration = `${6 + Math.random() * 8}s`;
   flake.style.animationDelay = `${-Math.random() * 14}s`;
-  flake.style.fontSize = `${8 + Math.random() * 14}px`;
-  flake.style.opacity = `${0.4 + Math.random() * 0.6}`;
+  flake.style.fontSize = `${6 + Math.random() * 10}px`;
+  flake.style.opacity = `${0.25 + Math.random() * 0.45}`;
   snow.appendChild(flake);
 }
