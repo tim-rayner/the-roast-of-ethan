@@ -42,6 +42,11 @@ export function unlockSpeech(): void {
 
 let fallbackTimer: number | undefined;
 
+export function stopSpeech(): void {
+  window.clearTimeout(fallbackTimer);
+  synth?.cancel();
+}
+
 export function speak(text: string, { onStart, onEnd }: SpeakCallbacks): void {
   window.clearTimeout(fallbackTimer);
 

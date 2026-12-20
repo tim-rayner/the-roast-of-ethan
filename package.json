@@ -1,12 +1,13 @@
 {
-  "name": "ethan-roast-camel",
+  "name": "the-roast-of-ethan",
   "private": true,
   "version": "0.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "tsc && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "voices": "node scripts/generate-voices.ts"
   },
   "devDependencies": {
     "typescript": "~7.0.2",

@@ -1,7 +1,8 @@
 import "./style.css";
 import { camelSvg } from "./camel.ts";
 import { RoastBag, roasts } from "./roasts.ts";
-import { speak, speechSupported, unlockSpeech } from "./speech.ts";
+import { speak, speechSupported, stopSpeech, unlockSpeech } from "./speech.ts";
+import { VoicePlayer } from "./voice.ts";
 import { enableShake } from "./shake.ts";
 
 const app = document.querySelector<HTMLDivElement>("#app")!;
@@ -33,11 +34,17 @@ const start = app.querySelector<HTMLDivElement>(".start")!;
 const startButton = app.querySelector<HTMLButtonElement>(".start-button")!;
 
 const bag = new RoastBag(roasts);
+const voice = new VoicePlayer();
 
-function roast(): void {
-  const line = bag.next();
+/** The roast after this one, picked early so its recording can preload. */
+let upNext = bag.next();
 
-  bubbleText.textContent = line;
+async function roast(): Promise<void> {
+  const line = upNext;
+  upNext = bag.next();
+  voice.preload(upNext.id);
+
+  bubbleText.textContent = line.text;
   bubble.classList.remove("pop");
   void bubble.offsetWidth; // restart the pop animation
   bubble.classList.add("pop");
@@ -46,18 +53,35 @@ function roast(): void {
   void camelButton.offsetWidth;
   camelButton.classList.add("bounce");
 
-  speak(line, {
-    onStart: () => camelButton.classList.add("talking"),
-    onEnd: () => camelButton.classList.remove("talking"),
+  stopSpeech();
+  camelButton.classList.remove("talking", "lipsync");
+
+  const played = await voice.play(line.id, {
+    onStart: () => camelButton.classList.add("lipsync"),
+    onLevel: (level) => camelButton.style.setProperty("--jaw", `${Math.round(level * 22)}deg`),
+    onEnd: () => {
+      camelButton.classList.remove("lipsync");
+      camelButton.style.setProperty("--jaw", "0deg");
+    },
   });
+
+  // No recording for this line: let the browser read it out instead.
+  if (!played && bubbleText.textContent === line.text) {
+    speak(line.text, {
+      onStart: () => camelButton.classList.add("talking"),
+      onEnd: () => camelButton.classList.remove("talking"),
+    });
+  }
 }
 
-camelButton.addEventListener("click", roast);
+camelButton.addEventListener("click", () => void roast());
 
 startButton.addEventListener("click", async () => {
   // Both of these must happen inside the tap for iOS to allow them.
+  voice.unlock();
+  voice.preload(upNext.id);
   unlockSpeech();
-  const shakePromise = enableShake(roast);
+  const shakePromise = enableShake(() => void roast());
 
   start.classList.add("hidden");
 
@@ -65,7 +89,7 @@ startButton.addEventListener("click", async () => {
   if (shake !== "enabled") hint.textContent = "Tap the camel for a roast";
   if (!speechSupported) hint.textContent += " (this browser can't talk, so read along)";
 
-  roast();
+  void roast();
 });
 
 // A bit of falling snow.
