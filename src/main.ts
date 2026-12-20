@@ -24,7 +24,7 @@ app.innerHTML = /* html */ `
     <section class="chat" aria-label="What the camel says">
       <div class="bubble" role="status" aria-live="polite">
         <p class="bubble-text">Merry Christmas, Ethan! Your camel friends have a few things to say about you.</p>
-        <p class="bubble-note">🔊 Take your phone off silent and turn the volume right up, then tap me. If you dare.</p>
+        <p class="bubble-note">🔊 Take your phone off silent and turn the volume right up, then tap me. After that, just shake your phone for more. If you dare.</p>
       </div>
     </section>
 
@@ -113,12 +113,17 @@ async function onTap(): Promise<void> {
   const shakePromise = enableShake(() => void roast());
 
   bubble.querySelector(".bubble-note")?.remove();
-  roastButton.textContent = "Roast him";
-  hint.textContent = "or tap the camel, or shake your phone";
+  roastButton.textContent = "Shake for another roast";
+  hint.textContent = "or tap this button, or the camel";
   void roast();
 
   const shake = await shakePromise;
-  if (shake !== "enabled") hint.textContent = "or tap the camel";
+  // No shaking on a laptop, or if motion access was refused: say tap instead.
+  const canShake = shake === "enabled" && window.matchMedia("(pointer: coarse)").matches;
+  if (!canShake) {
+    roastButton.textContent = "Tap for another roast";
+    hint.textContent = "or tap the camel";
+  }
   if (!speechSupported) hint.textContent += " (this browser can't talk, so read along)";
 }
 
