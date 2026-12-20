@@ -23,7 +23,7 @@ app.innerHTML = /* html */ `
 
     <section class="chat" aria-label="What the camel says">
       <div class="bubble" role="status" aria-live="polite">
-        <p class="bubble-text">Alright Ethan. Your camel friends have a few things to say about you.</p>
+        <p class="bubble-text">Merry Christmas, Ethan! Your camel friends have a few things to say about you.</p>
         <p class="bubble-note">🔊 Take your phone off silent and turn the volume right up, then tap me. If you dare.</p>
       </div>
     </section>
