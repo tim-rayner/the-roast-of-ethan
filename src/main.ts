@@ -20,7 +20,7 @@ app.innerHTML = /* html */ `
   <div class="start" role="dialog" aria-modal="true" aria-labelledby="start-title">
     <div class="start-card">
       <p class="start-tag">Merry Christmas, Ethan</p>
-      <h2 id="start-title">A camel has some things to say about your year</h2>
+      <h2 id="start-title">Your camel friends have a few things to say about you</h2>
       <button class="start-button" type="button">Turn the sound up and tap here</button>
     </div>
   </div>
