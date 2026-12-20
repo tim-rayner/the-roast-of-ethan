@@ -88,14 +88,24 @@ export class RoastBag {
   next(): Roast {
     if (this.bag.length === 0) {
       this.bag = shuffle([...this.source]);
-      // Don't let the last roast of one round open the next one.
-      if (this.bag.length > 1 && this.bag[this.bag.length - 1] === this.last) {
-        this.bag.unshift(this.bag.pop()!);
+    }
+    // Take the next shuffled roast whose topic differs from the one just
+    // heard, so two Saab (or two toilet) jokes don't land back to back.
+    let pick = this.bag.length - 1;
+    for (let i = pick; i >= 0; i--) {
+      if (!this.last || topic(this.bag[i]) !== topic(this.last)) {
+        pick = i;
+        break;
       }
     }
-    this.last = this.bag.pop()!;
+    this.last = this.bag.splice(pick, 1)[0];
     return this.last;
   }
+}
+
+/** The topic is the first part of the id: "saab-retired" is a Saab joke. */
+function topic(roast: Roast): string {
+  return roast.id.split("-")[0];
 }
 
 function shuffle<T>(items: T[]): T[] {
