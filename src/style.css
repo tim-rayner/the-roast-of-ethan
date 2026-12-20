@@ -114,6 +114,9 @@ h1 {
 
 .camel-button.talking .jaw { animation: chatter 0.22s ease-in-out infinite alternate; }
 
+/* With a recording, the jaw follows the loudness of the voice instead. */
+.camel-button.lipsync .jaw { transform: rotate(var(--jaw, 0deg)); transition: transform 60ms linear; }
+
 @keyframes chatter {
   from { transform: rotate(0deg); }
   to { transform: rotate(16deg); }
@@ -125,7 +128,7 @@ h1 {
   animation: idle-head 3.5s ease-in-out infinite;
 }
 
-.camel-button.talking .head { animation: talk-head 0.6s ease-in-out infinite alternate; }
+.camel-button:is(.talking, .lipsync) .head { animation: talk-head 0.6s ease-in-out infinite alternate; }
 
 @keyframes idle-head {
   0%, 100% { transform: rotate(0deg); }

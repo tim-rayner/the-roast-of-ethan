@@ -42,6 +42,11 @@ export function unlockSpeech(): void {
 
 let fallbackTimer: number | undefined;
 
+export function stopSpeech(): void {
+  window.clearTimeout(fallbackTimer);
+  synth?.cancel();
+}
+
 export function speak(text: string, { onStart, onEnd }: SpeakCallbacks): void {
   window.clearTimeout(fallbackTimer);
 
@@ -79,7 +84,8 @@ export function speak(text: string, { onStart, onEnd }: SpeakCallbacks): void {
   utterance.addEventListener("end", finish);
   utterance.addEventListener("error", finish);
 
-  synth.speak(utterance);
+  // Chrome silently drops an utterance spoken straight after cancel(), so wait a tick.
+  window.setTimeout(() => synth.speak(utterance), 60);
 
   // Some browsers silently drop speech (no voices, muted tab). Animate anyway.
   window.setTimeout(() => {
