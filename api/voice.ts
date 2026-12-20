@@ -42,7 +42,14 @@ export async function GET(request: Request): Promise<Response> {
     if (!(error instanceof BlobNotFoundError)) throw error;
   }
 
-  const audio = await record(roast.text);
+  let audio: Buffer;
+  try {
+    audio = await record(roast.text);
+  } catch (error) {
+    // The app falls back to browser speech when this fails, so log and move on.
+    console.error(error);
+    return new Response("Recording unavailable", { status: 503 });
+  }
   await put(pathname, audio, {
     access: "public",
     contentType: "audio/mpeg",
