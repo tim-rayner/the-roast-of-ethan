@@ -8,6 +8,8 @@
  * An AnalyserNode measures how loud the voice is each frame, which drives the
  * camel's jaw so it opens wider on louder syllables.
  */
+
+import { roasts } from "./roasts.ts";
 export interface VoiceCallbacks {
   onStart: () => void;
   /** Called every frame while playing, with loudness from 0 (silent) to 1. */
@@ -25,7 +27,26 @@ const MAX_WAIT_MS = 2500;
 /** Above 1 plays faster and higher, for a cartoon voice. */
 const PLAYBACK_RATE = 1.12;
 
-const voiceUrl = (id: string) => `/api/voice?id=${encodeURIComponent(id)}`;
+/**
+ * The URL includes a fingerprint of the roast's script. Recordings are cached
+ * hard (by the phone and by Vercel's CDN), so when a roast is reworded the URL
+ * has to change too, or the old recording keeps playing.
+ */
+function voiceUrl(id: string): string {
+  const roast = roasts.find((r) => r.id === id);
+  const script = roast ? (roast.say ?? roast.text) : "";
+  return `/api/voice?id=${encodeURIComponent(id)}&v=${fingerprint(script)}`;
+}
+
+/** FNV-1a: a tiny, fast string hash. Fine for cache busting, not for security. */
+function fingerprint(text: string): string {
+  let hash = 0x811c9dc5;
+  for (let i = 0; i < text.length; i++) {
+    hash ^= text.charCodeAt(i);
+    hash = Math.imul(hash, 0x01000193);
+  }
+  return (hash >>> 0).toString(36);
+}
 
 export class VoicePlayer {
   private context: AudioContext | undefined;
