@@ -1,13 +1,13 @@
 export interface Roast {
-  /** Stable id, also the voice file name: public/voices/<id>.mp3 */
+  /** Stable id, used to fetch the recording from /api/voice?id=<id> */
   id: string;
   text: string;
 }
 
 /**
  * The roasts. Keep them affectionate: it's a Christmas present, not a grievance.
- * Add a line here and run `npm run voices` to record it. Lines without a voice
- * file fall back to the browser's built-in speech.
+ * Add a line here and it's recorded automatically the first time it plays (see
+ * api/voice.ts). If a recording can't be fetched, the browser reads the line out.
  */
 export const roasts: readonly Roast[] = [
   // The Saab

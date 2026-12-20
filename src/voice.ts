@@ -15,7 +15,7 @@ export interface VoiceCallbacks {
   onEnd: () => void;
 }
 
-const voiceUrl = (id: string) => `/voices/${id}.mp3`;
+const voiceUrl = (id: string) => `/api/voice?id=${encodeURIComponent(id)}`;
 
 export class VoicePlayer {
   private context: AudioContext | undefined;
