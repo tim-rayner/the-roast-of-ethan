@@ -70,9 +70,6 @@ export const roasts: readonly Roast[] = [
   { id: "arteta-selfies", text: "Arsenal fans keep stopping Ethan for selfies. Get it? Because he looks exactly like Mikel Arteta!",
     say: "[excitedly] Arsenal fans keep stopping Ethan for selfies! [pause] Get it? [cackles] Because he looks exactly like Mikel Arteta!" },
 
-  // The grand finale
-  { id: "finale", text: "A burnt-out Saab, a scraped car, a dead key, United at the bottom and Mikel Arteta's face. Ethan, what a year. Merry Christmas, mate.",
-    say: "[taking a deep breath] A burnt-out Saab, a scraped car, a dead key, United at the bottom and Mikel Arteta's face. [laughs] Ethan, what a year! [warmly] Merry Christmas, mate!" },
 ];
 
 /** Hands out roasts in a shuffled order, with no repeats until every one has been used. */
